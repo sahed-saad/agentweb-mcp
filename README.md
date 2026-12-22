@@ -45,7 +45,7 @@ To have an agent set itself up end to end, give it <https://agentweb.us/install.
 There are two ways to authenticate, and both end at the same account.
 
 - **OAuth.** Clients that support remote MCP sign-in open an AgentWeb sign-in page the first time the connector is used. No key is handled by the user or the agent.
-- **API key.** Clients configured by hand send `Authorization: Bearer aw_<key>`. An agent can obtain the key inside the conversation: it calls `agentweb_start_claim_link_signup`, the user opens one link and signs in, and the agent picks the key up by polling. The [account-setup skill](skills/account-setup/SKILL.md) describes the flow.
+- **API key.** Clients configured by hand send `Authorization: Bearer aw_<key>`. If signup supplies a key, configure it using the MCP client's supported credential or configuration flow; do not expose or paste it into agent chat. The [account-setup skill](skills/account-setup/SKILL.md) describes the sign-in flow and credential-handling boundary.
 
 Acting on a website as the user (their orders, their inbox) needs a second, separate step: connecting that site account. `agentweb_start_connection` returns a link the user opens to connect it; the site's credentials are not exposed to the agent.
 
